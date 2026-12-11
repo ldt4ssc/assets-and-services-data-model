@@ -1,0 +1,56 @@
+"@context":
+  "@vocab": http://example.com/ldt4ssc/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  schema: https://schema,org/
+  dct: http://purl.org/dc/terms/
+  dcat: https://www.w3.org/ns/dcat#
+  foaf: http://xmlns.com/foaf/0.1/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  skos: http://www.w3.org/2004/02/skos/core#
+
+  label: rdfs:label
+
+"@graph":
+
+  # LDT4SSC Methodology
+  - "@id": Explore
+    "@type": Phase
+    label: Explore
+  - "@id": Validate
+    "@type": Phase
+    label: Validate
+  - "@id": Define
+    "@type": Phase
+    label: Define
+  - "@id": Implement
+    "@type": Phase
+    label: Implement
+
+  # Technical building blocks
+  - "@id": DataAcquisition
+    "@type": skos:Concept
+    label: Data Acquisition
+  - "@id": DataModels
+    "@type": skos:Concept
+    label: Data Models
+  - "@id": DataExchange
+    "@type": skos:Concept
+    label: Data Exchange
+  - "@id": ProvenanceTraceabilityObservability
+    "@type": skos:Concept
+    label: Provenance, Traceability and Observability
+  - "@id": IdentityAttestationManagement
+    "@type": skos:Concept
+    label: Identity and Attestation Management
+  - "@id": TrustFramework
+    "@type": skos:Concept
+    label: Trust Framework
+  - "@id": AccessUsagePoliciesEnforcement
+    "@type": skos:Concept
+    label: Access and Usage Policies Enforcement
+  - "@id": DataServicesOfferingDescriptions
+    "@type": skos:Concept
+    label: Data, Services and Offering Descriptions
+  - "@id": DPublicationDiscovery
+    "@type": skos:Concept
+    label: Publication and Discovery

@@ -1,0 +1,40 @@
+"@context":
+  "@vocab": http://example.com/ldt4ssc/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  schema: https://schema,org/
+  dct: http://purl.org/dc/terms/
+  dcat: https://www.w3.org/ns/dcat#
+  foaf: http://xmlns.com/foaf/0.1/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  skos: http://www.w3.org/2004/02/skos/core#
+
+  subClassOf:
+    "@id": rdfs:subClassOf
+    "@type": "@id"
+  subPropertyOf:
+    "@id": rdfs:subPropertyOf
+    "@type": "@id"
+  range:
+    "@id": rdfs:range
+    "@type": "@id"
+  label: rdfs:label
+
+"@graph":
+  - "@id": buildingBlock
+    subPropertyOf: dct:relation
+    label: is part of Building Block
+    range: skos:Concept
+
+  - "@id": Phase
+    subClassOf: rdfs:Class
+    label: Phase
+
+  - "@id": phase
+    subPropertyOf: dct:relation
+    label: is part of Phase
+    range: Phase
+
+  - "@id": trl
+    subPropertyOf: dct:relation
+    label: has TRL
+    range: skos:Concept

@@ -2,10 +2,14 @@
   "@vocab": http://www.w3.org/ns/shacl#
   l4s: http://example.com/ldt4ssc/
   xsd: http://www.w3.org/2001/XMLSchema#
-  schema: https://schema,org/
   dct: http://purl.org/dc/terms/
   dcat: https://www.w3.org/ns/dcat#
   foaf: http://xmlns.com/foaf/0.1/
+  rdfs: http://www.w3.org/2000/01/rdf-schema#
+  vcard: http://www.w3.org/2006/vcard/ns#
+  skos: http://www.w3.org/2004/02/skos/core#
+
+  comment: rdfs:comment
   property:
     "@type": "@id"
   targetClass:
@@ -21,41 +25,92 @@
     targetClass: dcat:Resource
     property:
       - l4s:TitleProperty
+      - l4s:DescriptionProperty
+      - l4s:ResourceTypeProperty
       - l4s:ThemeProperty
       - l4s:VersionProperty
-      - l4s:CreatorProperty
       - l4s:PublisherProperty
       - l4s:LicenseProperty
       - l4s:AccessRightsProperty
       - l4s:ConformsToProperty
+      - l4s:LanguageProperty
+      - l4s:BuildingBlockProperty
+      - l4s:ContactPointProperty
+      - l4s:DevelopmentPhaseProperty
+      - l4s:TrlProperty
+      - l4s:SourceProjectProperty
+
   - "@id": l4s:TitleProperty
+    comment: "Common field: Title"
     path: dct:title
     datatype: xsd:string
     minCount: 1
+  - "@id": l4s:DescriptionProperty
+    comment: "Common field: Description"
+    path: dct:description
+    datatype: xsd:string
+    minCount: 1
+  - "@id": l4s:ResourceTypeProperty
+    comment: "Common field: Resource Type"
+    path: dct:type
+    class: rdfs:Class
+    minCount: 1
   - "@id": l4s:ThemeProperty # TODO: Add range
+    comment: "Common field: Domain / Theme"
     path: dcat:theme
     minCount: 1
   - "@id": l4s:VersionProperty
+    comment: "Common field: Version"
     path: dcat:version
     datatype: xsd:string # TODO: Semantic versioning?
-    minCount: 1
-  - "@id": l4s:CreatorProperty
-    path: dct:creator
-    class: foaf:Agent
-    minCount: 1
+    minCount: 0
   - "@id": l4s:PublisherProperty
+    comment: "Common field: Publisher"
     path: dct:publisher
     class: foaf:Agent
     minCount: 1
   - "@id": l4s:LicenseProperty
+    comment: "Common field: License / Terms of Use. We need a different property for Terms of Use."
     path: dct:license
     class: dct:LicenseDocument
     minCount: 1
   - "@id": l4s:AccessRightsProperty
+    comment: "Common field: Access Rights"
     path: dct:accessRights
     class: dct:RightsStatement
     minCount: 1
   - "@id": l4s:ConformsToProperty
+    comment: "Common field: Standards Supported"
     path: dct:conformsTO
     class: dct:Standard
     minCount: 1
+  - "@id": l4s:LanguageProperty
+    comment: "Common field: Language"
+    path: dct:language
+    class: dct:LinguisticSystem
+    minCount: 0
+  - "@id": l4s:BuildingBlockProperty
+    comment: "Common field: Building Block"
+    path: l4s:buildingBlock
+    class: skos:Concept
+    minCount: 0
+  - "@id": l4s:ContactPointProperty
+    comment: "Common field: Contact Point. This doesn't include support channels. We need a separate property for that."
+    path: dcat:contactPoint
+    class: vcard:Kind
+    minCount: 0
+  - "@id": l4s:DevelopmentPhaseProperty
+    comment: "Common field: Development Phase"
+    path: l4s:phase
+    class: l4s:Phase
+    minCount: 0
+  - "@id": l4s:TrlProperty
+    comment: "Common field: TRL"
+    path: l4s:trl
+    class: skos:Concept
+    minCount: 0
+  - "@id": l4s:SourceProjectProperty
+    comment: "Common field: Source Project / Initiative"
+    path: dct:creator
+    class: foaf:Agent
+    minCount: 0
