@@ -1,0 +1,61 @@
+"@context":
+  "@vocab": http://www.w3.org/ns/shacl#
+  l4s: http://example.com/ldt4ssc/
+  xsd: http://www.w3.org/2001/XMLSchema#
+  schema: https://schema,org/
+  dct: http://purl.org/dc/terms/
+  dcat: https://www.w3.org/ns/dcat#
+  foaf: http://xmlns.com/foaf/0.1/
+  property:
+    "@type": "@id"
+  targetClass:
+    "@type": "@id"
+  path:
+    "@type": "@id"
+  datatype:
+    "@type": "@id"
+
+"@graph":
+  - "@id": l4s:shape1
+    "@type": NodeShape
+    targetClass: dcat:Resource
+    property:
+      - l4s:TitleProperty
+      - l4s:ThemeProperty
+      - l4s:VersionProperty
+      - l4s:CreatorProperty
+      - l4s:PublisherProperty
+      - l4s:LicenseProperty
+      - l4s:AccessRightsProperty
+      - l4s:ConformsToProperty
+  - "@id": l4s:TitleProperty
+    path: dct:title
+    datatype: xsd:string
+    minCount: 1
+  - "@id": l4s:ThemeProperty # TODO: Add range
+    path: dcat:theme
+    minCount: 1
+  - "@id": l4s:VersionProperty
+    path: dcat:version
+    datatype: xsd:string # TODO: Semantic versioning?
+    minCount: 1
+  - "@id": l4s:CreatorProperty
+    path: dct:creator
+    class: foaf:Agent
+    minCount: 1
+  - "@id": l4s:PublisherProperty
+    path: dct:publisher
+    class: foaf:Agent
+    minCount: 1
+  - "@id": l4s:LicenseProperty
+    path: dct:license
+    class: dct:LicenseDocument
+    minCount: 1
+  - "@id": l4s:AccessRightsProperty
+    path: dct:accessRights
+    class: dct:RightsStatement
+    minCount: 1
+  - "@id": l4s:ConformsToProperty
+    path: dct:conformsTO
+    class: dct:Standard
+    minCount: 1

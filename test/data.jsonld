@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "l4s": "http://example.com/ldt4ssc/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "schema": "https://schema.org/",
+    "dcat": "https://www.w3.org/ns/dcat#"
+  },
+  "@graph": [
+    {
+      "@id": "_:b1",
+      "@type": "dcat:Resource",
+      "schema:name": "Asset 1"
+    },
+    {
+      "@id": "_:b2",
+      "@type": "dcat:Resource",
+      "schema:name": "Asset 2"
+    }
+  ]
+}
