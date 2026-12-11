@@ -7,50 +7,51 @@
   foaf: http://xmlns.com/foaf/0.1/
   rdfs: http://www.w3.org/2000/01/rdf-schema#
   skos: http://www.w3.org/2004/02/skos/core#
+  l4s: http://example.com/ldt4ssc/
 
   label: rdfs:label
 
 "@graph":
 
   # LDT4SSC Methodology
-  - "@id": Explore
+  - "@id": l4s:Explore
     "@type": Phase
     label: Explore
-  - "@id": Validate
+  - "@id": l4s:Validate
     "@type": Phase
     label: Validate
-  - "@id": Define
+  - "@id": l4s:Define
     "@type": Phase
     label: Define
-  - "@id": Implement
+  - "@id": l4s:Implement
     "@type": Phase
     label: Implement
 
   # Technical building blocks
-  - "@id": DataAcquisition
+  - "@id": l4s:DataAcquisition
     "@type": skos:Concept
     label: Data Acquisition
-  - "@id": DataModels
+  - "@id": l4s:DataModels
     "@type": skos:Concept
     label: Data Models
-  - "@id": DataExchange
+  - "@id": l4s:DataExchange
     "@type": skos:Concept
     label: Data Exchange
-  - "@id": ProvenanceTraceabilityObservability
+  - "@id": l4s:ProvenanceTraceabilityObservability
     "@type": skos:Concept
     label: Provenance, Traceability and Observability
-  - "@id": IdentityAttestationManagement
+  - "@id": l4s:IdentityAttestationManagement
     "@type": skos:Concept
     label: Identity and Attestation Management
-  - "@id": TrustFramework
+  - "@id": l4s:TrustFramework
     "@type": skos:Concept
     label: Trust Framework
-  - "@id": AccessUsagePoliciesEnforcement
+  - "@id": l4s:AccessUsagePoliciesEnforcement
     "@type": skos:Concept
     label: Access and Usage Policies Enforcement
-  - "@id": DataServicesOfferingDescriptions
+  - "@id": l4s:DataServicesOfferingDescriptions
     "@type": skos:Concept
     label: Data, Services and Offering Descriptions
-  - "@id": DPublicationDiscovery
+  - "@id": l4s:PublicationDiscovery
     "@type": skos:Concept
     label: Publication and Discovery

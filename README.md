@@ -4,7 +4,7 @@ TODO: Write intro.
 
 ## Data model
 
-We define the SHACL shapes in `shapes.yaml`.
+We define the SHACL shapes in `src/shapes.yaml`.
 
 1. Install dependencies via
 

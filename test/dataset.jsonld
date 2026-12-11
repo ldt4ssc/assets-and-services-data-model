@@ -13,6 +13,7 @@
     },
     "title": "dct:title",
     "label": "rdfs:label",
+    "publisher": "dct:publisher",
     "domain": {
       "@id": "dcat:theme",
       "@type": "@id"

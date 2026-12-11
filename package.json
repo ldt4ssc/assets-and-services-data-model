@@ -6,10 +6,11 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha",
-    "generate-jsonld": "npm run generate-shapes && npm run generate-vocabulary && npm run generate-instances",
-    "generate-shapes": "mkdir -p build && yaml -j --indent 2 < shapes.yaml > build/shapes.jsonld",
-    "generate-vocabulary": "mkdir -p build && yaml -j --indent 2 < ldt4ssc-vocabulary.yaml > build/ldt4ssc-vocabulary.jsonld",
-    "generate-instances": "mkdir -p build && yaml -j --indent 2 < ldt4ssc-instances.yaml > build/ldt4ssc-instances.jsonld",
+    "generate-jsonld": "npm run generate-shapes && npm run generate-vocabulary && npm run generate-instances && npm run merge-jsonld",
+    "generate-shapes": "mkdir -p build && yaml -j --indent 2 < src/shapes.yaml > build/shapes.jsonld",
+    "generate-vocabulary": "mkdir -p build && yaml -j --indent 2 < src/ldt4ssc-vocabulary.yaml > build/ldt4ssc-vocabulary.jsonld",
+    "generate-instances": "mkdir -p build && yaml -j --indent 2 < src/ldt4ssc-instances.yaml > build/ldt4ssc-instances.jsonld",
+    "merge-jsonld": "node src/merge-jsonld.js",
     "lint:js": "eslint . --ext js --report-unused-disable-directives --max-warnings 0",
     "lint:js:fix": "eslint . --ext js --report-unused-disable-directives --max-warnings 0 --fix",
     "lint:markdown": "markdownlint-cli2",
@@ -27,6 +28,7 @@
     "rdf-validate-shacl": "^0.7.0"
   },
   "dependencies": {
+    "fs-extra": "^11.4.1",
     "yaml": "^2.9.1"
   }
 }

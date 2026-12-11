@@ -6,7 +6,8 @@ import path from "path";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const shapesPath = path.resolve(__dirname, "../build/shapes.jsonld");
+// This includes the shapes, vocabulary, and instances.
+const shapesPath = path.resolve(__dirname, "../build/merged.jsonld");
 
 describe("dummy", function () {
   it("dataset.jsonld", async function () {
@@ -19,12 +20,12 @@ describe("dummy", function () {
       for (const result of report.results) {
         // See https://www.w3.org/TR/shacl/#results-validation-result for details
         // about each property
-        console.log(result.message)
-        console.log(result.path)
-        console.log(result.focusNode)
-        console.log(result.severity)
-        console.log(result.sourceConstraintComponent)
-        console.log(result.sourceShape)
+        console.log(result.message);
+        console.log(result.path);
+        console.log(result.focusNode);
+        console.log(result.severity);
+        console.log(result.sourceConstraintComponent);
+        console.log(result.sourceShape);
       }
     }
 
