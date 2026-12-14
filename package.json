@@ -1,8 +1,8 @@
 {
-  "name": "assets-and-services-model",
+  "name": "assets-and-services-data-model",
   "type": "module",
   "version": "0.0.1",
-  "description": "",
+  "description": "LDT4SSC's assets and services data model",
   "main": "index.js",
   "scripts": {
     "test": "mocha",
