@@ -22,7 +22,7 @@ async function build() {
 
   await fs.ensureDir(buildPath);
   const shapesJsonldPath = path.resolve(buildPath, "shapes.jsonld");
-  const shapesNtriplesPath = path.resolve(buildPath, "hapes.nt");
+  const shapesNtriplesPath = path.resolve(buildPath, "shapes.nt");
   const shapesYamlPath = path.resolve(srcPath, "shapes.yaml");
 
   const vocabularyJsonldPath = path.resolve(buildPath, "ldt4ssc-vocabulary.jsonld");
@@ -33,7 +33,7 @@ async function build() {
   const instancesNtriplesPath = path.resolve(buildPath, "ldt4ssc-instances.nt");
   const instancesYamlPath = path.resolve(srcPath, "ldt4ssc-instances.yaml");
 
-  const mergedJsonldPath = path.resolve(buildPath, ".merged.jsonld");
+  const mergedJsonldPath = path.resolve(buildPath, "merged.jsonld");
   const mergedNtriplesPath = path.resolve(buildPath, "merged.nt");
   const mergedTurtlePath = path.resolve(buildPath, "merged.ttl");
 
