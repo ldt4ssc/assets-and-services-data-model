@@ -3,6 +3,9 @@ import {validateData} from "./utils.js";
 import {fileURLToPath} from "url";
 import path from "path";
 
+/* eslint-disable no-undef */
+// We disable the no-undef rule because it gets triggered by describe and it.
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 

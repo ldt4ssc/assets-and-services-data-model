@@ -6,11 +6,7 @@
   "main": "index.js",
   "scripts": {
     "test": "mocha",
-    "generate-jsonld": "npm run generate-shapes && npm run generate-vocabulary && npm run generate-instances && npm run merge-jsonld",
-    "generate-shapes": "mkdir -p build && yaml -j --indent 2 < src/shapes.yaml > build/shapes.jsonld",
-    "generate-vocabulary": "mkdir -p build && yaml -j --indent 2 < src/ldt4ssc-vocabulary.yaml > build/ldt4ssc-vocabulary.jsonld",
-    "generate-instances": "mkdir -p build && yaml -j --indent 2 < src/ldt4ssc-instances.yaml > build/ldt4ssc-instances.jsonld",
-    "merge-jsonld": "node src/merge-jsonld.js",
+    "build": "node src/build.js",
     "lint:js": "eslint . --ext js --report-unused-disable-directives --max-warnings 0",
     "lint:js:fix": "eslint . --ext js --report-unused-disable-directives --max-warnings 0 --fix",
     "lint:markdown": "markdownlint-cli2",
@@ -29,6 +25,10 @@
   },
   "dependencies": {
     "fs-extra": "^11.4.1",
+    "rdf-parse": "^5.0.0",
+    "rdf-serialize": "^5.1.0",
+    "stream-to-string": "^1.2.1",
+    "streamify-string": "^1.0.1",
     "yaml": "^2.9.1"
   }
 }
