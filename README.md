@@ -5,6 +5,16 @@ TODO: Write intro.
 ## Data model
 
 We define the SHACL shapes in `src/shapes.yaml`.
+We need additional classes and properties, 
+which we defined in `src/ldt4ssc-vocabulary.yaml`.
+We defined the necessary instances in `src/ldt4ssc-instances.yaml`. 
+
+## Build
+
+This converts the YAML files to JSON-LD, N-Triples, and Turtle files and
+puts them in the folder `build`.
+It also generates a single JSON-LD file, N-Triples file, and Turtle file
+in which the shapes, additional classes and properties, and instances are merged.
 
 1. Install dependencies via
 
@@ -12,13 +22,13 @@ We define the SHACL shapes in `src/shapes.yaml`.
    npm i
    ```
 
-2. Generate JSON-LD via
+2. Execute the build script via
 
    ```shell
-   npm run generate-jsonld
+   npm run build
    ```
 
-You find the data model as a SHACL in `build/shapes.jsonld`.
+3. You find the new files in the folder `build`.
 
 ## Test
 
