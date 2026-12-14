@@ -17,22 +17,25 @@ build();
  * This method builds the JSON-LD, Turtle and N-Triples files, based on the YAML files.
  */
 async function build() {
-  await fs.ensureDir(path.resolve(__dirname, "../build/"));
-  const shapesJsonldPath = path.resolve(__dirname, "../build/shapes.jsonld");
-  const shapesNtriplesPath = path.resolve(__dirname, "../build/shapes.nt");
-  const shapesYamlPath = path.resolve(__dirname, "../src/shapes.yaml");
+  const buildPath = path.resolve(__dirname, "../build/");
+  const srcPath = path.resolve(__dirname, "../src/");
 
-  const vocabularyJsonldPath = path.resolve(__dirname, "../build/ldt4ssc-vocabulary.jsonld");
-  const vocabularyNtriplesPath = path.resolve(__dirname, "../build/ldt4ssc-vocabulary.nt");
-  const vocabularyYamlPath = path.resolve(__dirname, "../src/ldt4ssc-vocabulary.yaml");
+  await fs.ensureDir(buildPath);
+  const shapesJsonldPath = path.resolve(buildPath, "shapes.jsonld");
+  const shapesNtriplesPath = path.resolve(buildPath, "hapes.nt");
+  const shapesYamlPath = path.resolve(srcPath, "shapes.yaml");
 
-  const instancesJsonldPath = path.resolve(__dirname, "../build/ldt4ssc-instances.jsonld");
-  const instancesNtriplesPath = path.resolve(__dirname, "../build/ldt4ssc-instances.nt");
-  const instancesYamlPath = path.resolve(__dirname, "../src/ldt4ssc-instances.yaml");
+  const vocabularyJsonldPath = path.resolve(buildPath, "ldt4ssc-vocabulary.jsonld");
+  const vocabularyNtriplesPath = path.resolve(buildPath, "ldt4ssc-vocabulary.nt");
+  const vocabularyYamlPath = path.resolve(srcPath, "ldt4ssc-vocabulary.yaml");
 
-  const mergedJsonldPath = path.resolve(__dirname, "../build/merged.jsonld");
-  const mergedNtriplesPath = path.resolve(__dirname, "../build/merged.nt");
-  const mergedTurtlePath = path.resolve(__dirname, "../build/merged.ttl");
+  const instancesJsonldPath = path.resolve(buildPath, "ldt4ssc-instances.jsonld");
+  const instancesNtriplesPath = path.resolve(buildPath, "ldt4ssc-instances.nt");
+  const instancesYamlPath = path.resolve(srcPath, "ldt4ssc-instances.yaml");
+
+  const mergedJsonldPath = path.resolve(buildPath, ".merged.jsonld");
+  const mergedNtriplesPath = path.resolve(buildPath, "merged.nt");
+  const mergedTurtlePath = path.resolve(buildPath, "merged.ttl");
 
   const shapesJsonld = await convertYamlToJson(shapesYamlPath, shapesJsonldPath);
   const shapesNtriples = await convertJsonldToNtriples(shapesJsonld, shapesNtriplesPath);
