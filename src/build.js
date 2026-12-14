@@ -17,6 +17,7 @@ build();
  * This method builds the JSON-LD, Turtle and N-Triples files, based on the YAML files.
  */
 async function build() {
+  await fs.ensureDir(path.resolve(__dirname, "../build/"));
   const shapesJsonldPath = path.resolve(__dirname, "../build/shapes.jsonld");
   const shapesNtriplesPath = path.resolve(__dirname, "../build/shapes.nt");
   const shapesYamlPath = path.resolve(__dirname, "../src/shapes.yaml");
