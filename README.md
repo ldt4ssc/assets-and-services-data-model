@@ -2,12 +2,12 @@
 
 TODO: Write intro.
 
-## Data model
+## Data model, vocabulary, and instances
 
 We define the SHACL shapes in `src/shapes.yaml`.
-We need additional classes and properties, 
+We need additional classes and properties,
 which we defined in `src/ldt4ssc-vocabulary.yaml`.
-We defined the necessary instances in `src/ldt4ssc-instances.yaml`. 
+We defined the necessary instances in `src/ldt4ssc-instances.yaml`.
 
 ## Build
 
@@ -43,6 +43,11 @@ in which the shapes, additional classes and properties, and instances are merged
    ```shell
    npm test
    ```
+
+## Deployment
+
+We automatically deploy the JSON-LD, N-Triples, and Turtle files via GitHub Pages.
+You find them at <https://knowledgehub.ldt4ssc.eu/assets-and-services-data-model/>.
 
 ## Linters
 
