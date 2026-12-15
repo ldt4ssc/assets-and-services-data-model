@@ -46,7 +46,7 @@ in which the shapes, additional classes and properties, and instances are merged
 
 ## Linters
 
-You use the following commands to the lint the code and documentation:
+You use the following commands to lint the code and documentation:
 
 - Lint JavaScript via
 
